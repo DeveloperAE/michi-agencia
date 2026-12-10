@@ -1,80 +1,256 @@
-@use "../../styles/tokens" as *;
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+$layout: 1920px;
 
 .header {
-  border-bottom: 1px solid $line;
-  background: $cream;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: v.$ink;
+  color: v.$white;
+
+  @media (min-width: v.$main_breakpoint) {
+    height: 76px;
+  }
+
+  @media (min-width: $layout) {
+    height: m.px-to-vw(76px);
+  }
+
+  @media (max-width: v.$main_breakpoint) {
+    height: 64px;
+  }
+
+  @media (max-width: v.$tablet) {
+    height: auto;
+  }
 }
 
 .inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  min-width: 0;
   gap: 24px;
-  width: min(100% - ($gutter * 2), $max);
-  margin: 0 auto;
-  min-height: 72px;
+  @include m.padding-inline-304();
+
+  @media (max-width: v.$tablet) {
+    flex-wrap: wrap;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    row-gap: 12px;
+  }
 }
 
 .brand {
   display: flex;
   align-items: center;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  flex: 0 0 auto;
+  color: v.$white;
+  font-family: v.$font-family-bold;
 }
 
 .logo {
-  width: auto;
-  height: 28px;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+
+  @media (min-width: v.$main_breakpoint) {
+    width: 164px;
+    height: 34px;
+  }
+
+  @media (min-width: $layout) {
+    width: m.px-to-vw(164.28px);
+    height: m.px-to-vw(34px);
+  }
+
+  @media (max-width: v.$main_breakpoint) {
+    width: 104px;
+    height: 22px;
+  }
 }
 
 .nav {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-left: auto;
   gap: 28px;
+
+  @media (min-width: v.$main_breakpoint) {
+    gap: 40px;
+  }
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(40px);
+  }
+
+  @media (max-width: v.$laptop) {
+    gap: 20px;
+  }
+
+  @media (max-width: v.$tablet) {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px 16px;
+  }
 }
 
 .menu {
   display: flex;
   align-items: center;
-  gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  gap: 24px;
+
+  @media (min-width: v.$main_breakpoint) {
+    gap: 32px;
+  }
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(32px);
+  }
+
+  @media (max-width: v.$laptop) {
+    gap: 16px;
+  }
+
+  @media (max-width: v.$phone) {
+    gap: 12px;
+  }
 }
 
-.link:hover {
-  color: $accent;
+.link,
+.phone {
+  font-family: v.$font-family-regular;
+  color: v.$white;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.4;
+
+  @media (min-width: v.$main_breakpoint) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  @media (min-width: $layout) {
+    font-size: m.px-to-vw(16px);
+    line-height: m.px-to-vw(24px);
+  }
+
+  @media (max-width: v.$tablet) {
+    font-size: 13px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: v.$brand-strong;
+  }
+
+  &:visited {
+    color: v.$white;
+  }
+
+  &:visited:hover,
+  &:visited:focus-visible {
+    color: v.$brand-strong;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 16px;
+
+  @media (min-width: v.$main_breakpoint) {
+    gap: 22px;
+  }
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(22px);
+  }
+
+  @media (max-width: v.$tablet) {
+    margin-left: auto;
+  }
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(8px);
+  }
+
+  @media (max-width: v.$laptop) {
+    display: none;
+  }
+}
+
+.phoneIcon {
+  display: block;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+
+  @media (min-width: v.$main_breakpoint) {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (min-width: $layout) {
+    width: m.px-to-vw(18px);
+    height: m.px-to-vw(18px);
+  }
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0 14px;
+  justify-content: center;
   border-radius: 999px;
-  background: $accent;
-  color: $white;
+  background: v.$brand-strong;
+  color: v.$white;
+  font-family: v.$font-family-medium;
+  white-space: nowrap;
+  height: 40px;
+  padding: 0 16px;
   font-size: 14px;
-  font-weight: 500;
-}
+  line-height: 1;
 
-@media (max-width: 720px) {
-  .inner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 16px 0;
+  @media (min-width: v.$main_breakpoint) {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 15px;
   }
 
-  .nav {
-    width: 100%;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
+  @media (min-width: $layout) {
+    height: m.px-to-vw(44px);
+    padding: 0 m.px-to-vw(22px);
+    font-size: m.px-to-vw(15px);
   }
 
-  .menu {
-    flex-wrap: wrap;
+  &:hover,
+  &:focus-visible {
+    color: v.$white;
+    filter: brightness(1.08);
+  }
+
+  &:visited,
+  &:visited:hover,
+  &:visited:focus-visible {
+    color: v.$white;
   }
 }

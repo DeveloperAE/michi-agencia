@@ -1,0 +1,65 @@
+@font-face {    
+    font-family: "JetBrainsMono-Bold";
+    src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
+    font-style: normal;
+}
+@font-face {
+    font-family: "JetBrainsMono-ExtraBold";
+    src: url("../fonts/JetBrainsMono-ExtraBold.woff2") format("woff2");
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "SpaceGrotesk-Regular";
+    src: url("../fonts/SpaceGrotesk-Regular.woff2") format("woff2");
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: "SpaceGrotesk-Medium";
+    src: url("../fonts/SpaceGrotesk-Medium.woff2") format("woff2");
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: "SpaceGrotesk-Bold";
+    src: url("../fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+    font-style: normal;
+}
+$font-family-sans-serif: "JetBrainsMono-Bold", sans-serif;
+$font-family-serif: "JetBrainsMono-ExtraBold", sans-serif;
+$font-family-mono: "JetBrainsMono-ExtraBold", sans-serif;
+$font-family-regular: "SpaceGrotesk-Regular", sans-serif;
+$font-family-medium: "SpaceGrotesk-Medium", sans-serif;
+$font-family-bold: "SpaceGrotesk-Bold", sans-serif;
+
+
+
+// ============================
+// BREAKPOINTS (Media Queries)
+// ============================
+$breakpoints: (
+    phone: 480px,
+    tablet: 768px,
+    laptop: 1200px,
+    main_breakpoint: 1360px,
+);
+// Para usar sin map, si lo prefieres también
+$phone: map-get($breakpoints, phone);
+$tablet: map-get($breakpoints, tablet);
+$laptop: map-get($breakpoints, laptop);
+$main_breakpoint: map-get($breakpoints, main_breakpoint);
+// Un px por debajo de $laptop para evitar solapamiento min/max-width en 1200px.
+$below_laptop: $laptop - 1px;
+
+$cream: #f6f1ea;
+$ink: #151312;
+$brand-strong: #D6004F;
+$accent: #151312;
+$white: #ffffff;
+$muted: rgba(28, 20, 22, 0.68);
+$line: #DCD3CA;
+$max: 1120px;
+$gutter: 24px;

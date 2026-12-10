@@ -15,10 +15,10 @@ const ajustes = defineSingleton({
   title: "Ajustes",
 });
 
-const inicio = defineSingleton({
-  id: "inicio",
-  documentId: "inicio",
-  schemaType: "inicio",
+const home = defineSingleton({
+  id: "home",
+  documentId: "home",
+  schemaType: "page",
   title: "Inicio",
 });
 
@@ -34,6 +34,6 @@ export default defineConfig({
   ],
   schema: { types: schemaTypes },
   document: {
-    singletons: [ajustes, inicio],
+    singletons: [ajustes, home],
   },
 });

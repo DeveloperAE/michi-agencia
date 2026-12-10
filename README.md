@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Michi agencia
 
-## Getting Started
+Sitio en Next.js con el contenido en Sanity. Las páginas se crean en el Studio y se componen con bloques. No hace falta una ruta nueva de código por cada página.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 20.9 o posterior
+- Un proyecto de Sanity. Este repo usa el dataset `production`.
+
+## Configuración
+
+Copia las variables de entorno:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+En `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `NEXT_PUBLIC_SANITY_PROJECT_ID`: el id del proyecto, visible en sanity.io/manage.
+- `NEXT_PUBLIC_SANITY_DATASET`: `production`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+No hay token de escritura en el frontend. El Studio inicia sesión con tu cuenta de Sanity.
 
-## Learn More
+El origen `http://localhost:3000` tiene que estar permitido en las CORS origins del proyecto, con credenciales.
 
-To learn more about Next.js, take a look at the following resources:
+## Desarrollo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Sitio: http://localhost:3000
+- Studio: http://localhost:3000/studio
 
-## Deploy on Vercel
+## Contenido
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Ajustes** es el header: nombre, logo, menú y botón.
+- **Inicio** es la página de la URL `/`. Su id en Sanity es `home`. El slug no cambia esa URL.
+- **Páginas** son el resto de URLs, una por slug. Por ejemplo, el slug `nosotros` publica `/nosotros`.
+- Los slugs `studio`, `servicios` y `api` están reservados.
+- Cada página se arma con el campo **Bloques**. Hoy el único bloque es **Hero** (variante dividida: texto a un lado e imagen al otro).
+- **Servicios** siguen siendo fichas en `/servicios/[slug]`, no páginas de bloques.
+- **Inicio anterior** conserva el documento publicado antes de este modelo. No se borró.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Caché
+
+En local el cliente no usa el CDN de Sanity: al publicar, recargar el sitio muestra el cambio. En producción el cliente usa el CDN, así que un cambio puede tardar alrededor de un minuto en verse. Next.js pide el contenido en cada request; no hay una caché adicional de la página.

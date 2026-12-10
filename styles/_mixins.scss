@@ -1,0 +1,334 @@
+@use 'variables' as v;
+
+/** ------ Media Queries ------ **/
+@mixin phone {
+    @media (max-width: v.$phone) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (max-width: v.$tablet) {
+        @content;
+    }
+}
+
+@mixin laptop {
+    @media (max-width: v.$laptop) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (max-width: v.$main_breakpoint) {
+        @content;
+    }
+}
+
+@mixin tv {
+    @media (max-width: v.$tv) {
+        @content;
+    }
+}
+
+@mixin fullWH {
+    width: 100%;
+    height: 100%;
+}
+
+@mixin transition($s: .3s) {
+    transition: all $s ease;
+}
+
+@mixin flex($prop, $gap: 0) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: $prop;
+    gap: $gap;
+}
+
+@mixin grid($n, $gap: 0) {
+    display: grid;
+    grid-template-columns: repeat($n, 1fr);
+    grid-gap: $gap;
+}
+
+@mixin centerX {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@mixin centerY {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+@mixin centerXY {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@mixin square($size) {
+    display: block;
+    width: $size;
+    height: $size;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    object-position: center;
+}
+
+@mixin lines($n) {
+    display: -webkit-box;
+    -webkit-line-clamp: $n;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+// If the layout size is 1920px, the large breakpoint is 1540px.
+// If the layout size is 1440px, the large breakpoint is 1200px.
+@function px-to-vw($val) {
+    $num: calc($val / 1px);
+    $base: 1920;
+    $res: calc(($num / $base) * 100 * 1vw);
+    @return $res;
+}
+
+@mixin padding-inline-304($left: true, $right: true, $top: false, $bottom: false) {
+    @media (min-width: v.$main_breakpoint) {
+        @if $left {
+            padding-left: px-to-vw(304px);
+        }
+
+        @if $right {
+            padding-right: px-to-vw(304px);
+        }
+
+        @if $top {
+            padding-top: px-to-vw(304px);
+        }
+
+        @if $bottom {
+            padding-bottom: px-to-vw(304px);
+        }
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        @if $left {
+            padding-left: 150px;
+        }
+
+        @if $right {
+            padding-right: 150px;
+        }
+
+        @if $top {
+            padding-top: 150px;
+        }
+
+        @if $bottom {
+            padding-bottom: 150px;
+        }
+    }
+
+    @media (max-width: v.$laptop) {
+        @if $left {
+            padding-left: 40px;
+        }
+
+        @if $right {
+            padding-right: 40px;
+        }
+
+        @if $top {
+            padding-top: 40px;
+        }
+
+        @if $bottom {
+            padding-bottom: 40px;
+        }
+    }
+
+    @media (max-width: v.$tablet) {
+        @if $left {
+            padding-left: 4%;
+        }
+
+        @if $right {
+            padding-right: 4%;
+        }
+
+        @if $top {
+            padding-top: 40px;
+        }
+
+        @if $bottom {
+            padding-bottom: 40px;
+        }
+    }
+}
+
+
+@mixin padding-block-120($top: true, $bottom: true, $left: false, $right: false) {
+    @media (min-width: v.$main_breakpoint) {
+        @if $top {
+            padding-top: px-to-vw(120px);
+        }
+
+        @if $bottom {
+            padding-bottom: px-to-vw(120px);
+        }
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        @if $top {
+            padding-top: 64px;
+        }
+
+        @if $bottom {
+            padding-bottom: 64px;
+        }
+    }
+
+    @media (max-width: v.$laptop) {
+        @if $top {
+            padding-top: 64px;
+        }
+
+        @if $bottom {
+            padding-bottom: 30px;
+        }
+    }
+
+    @media (max-width: v.$tablet) {
+        @if $top {
+            padding-top: 20px;
+        }
+
+        @if $bottom {
+            padding-bottom: 20px;
+        }
+    }
+
+    @media (max-width: v.$phone) {
+        @if $top {
+            padding-top: 10px;
+        }
+
+        @if $bottom {
+            padding-bottom: 10px;
+        }
+    }
+}
+
+
+@mixin padding-inline-304($left: true, $right: true, $top: false, $bottom: false) {
+    @media (min-width: v.$main_breakpoint) {
+        @if $left {
+            padding-left: px-to-vw(304px);
+        }
+
+        @if $right {
+            padding-right: px-to-vw(304px);
+        }
+
+        @if $top {
+            padding-top: px-to-vw(304px);
+        }
+
+        @if $bottom {
+            padding-bottom: px-to-vw(304px);
+        }
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        @if $left {
+            padding-left: 150px;
+        }
+
+        @if $right {
+            padding-right: 120px;
+        }
+
+        @if $top {
+            padding-top: 150px;
+        }
+
+        @if $bottom {
+            padding-bottom: 150px;
+        }
+    }
+
+    @media (max-width: v.$laptop) {
+        @if $left {
+            padding-left: 40px;
+        }
+
+        @if $right {
+            padding-right: 40px;
+        }
+
+        @if $top {
+            padding-top: 40px;
+        }
+
+        @if $bottom {
+            padding-bottom: 40px;
+        }
+    }
+
+    @media (max-width: v.$tablet) {
+        @if $left {
+            padding-left: 4%;
+        }
+
+        @if $right {
+            padding-right: 4%;
+        }
+
+        @if $top {
+            padding-top: 40px;
+        }
+
+        @if $bottom {
+            padding-bottom: 40px;
+        }
+    }
+}
+@mixin LinkTextHeading($color: v.$white) {
+    font-family: v.$font-family-regular;
+    color: $color;
+    font-style: normal;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-size: px-to-vw(16px);
+        line-height: px-to-vw(24px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 14px;
+        line-height: 1.5em;
+    }
+
+    @media (max-width: v.$tablet) {
+        font-size: 12px;
+        line-height: 1.3em;
+    }
+
+    &:hover {
+        color: v.$brand-strong;
+    }
+
+    &:active {
+        color: v.$brand-strong;
+    }
+
+    &:focus {
+        color: v.$brand-strong;
+    }
+
+    &:visited {
+        color: v.$brand-strong;
+    }
+}

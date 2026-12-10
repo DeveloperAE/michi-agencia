@@ -1,39 +1,64 @@
-@use "tokens" as *;
+@use 'variables' as v;
+@use 'mixins' as m;
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+* {
+    font-family: 'Inter';
 }
 
-html,
-body {
-  min-height: 100%;
+html{
+    overflow-x: hidden;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  background: $cream;
-  color: $ink;
-  font-family: var(--font-geist-sans), sans-serif;
+body{
+    margin: 0;
+    background: v.$cream;
+    color: v.$ink;
+    font-size: 16px;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.d-block, picture{
+    display: block;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+.w-100{width: 100%;}
+.h-100{height: 100%;}
+.wh-100{
+    @extend .w-100;
+    @extend .h-100;
 }
 
-main {
-  flex: 1;
+img{
+    vertical-align: top;
+    height: auto;
 }
 
-.studio {
-  height: 100dvh;
+.relative{
+    position: relative;
+}
+
+.absolute{
+    position: absolute;
+}
+
+a, button, input[type="submit"]{
+    cursor: pointer;
+    @include m.transition;
+}
+
+main, section, header, footer, aside{
+    width: 100%;
+}
+
+a{
+    text-decoration: none;
+}
+
+textarea, button, input, select, option {
+    outline: none;
+}
+
+video{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
 }

@@ -23,6 +23,12 @@ export const ajustes = defineType({
       of: [{ type: "enlace" }],
     }),
     defineField({
+      name: "telefono",
+      title: "Teléfono",
+      type: "string",
+      description: "Se muestra en el encabezado. Ejemplo: +51 930 619 909.",
+    }),
+    defineField({
       name: "boton",
       title: "Botón",
       type: "enlace",

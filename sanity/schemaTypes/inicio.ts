@@ -11,6 +11,11 @@ export const inicio = defineType({
       type: "object",
       fields: [
         defineField({
+          name:"Label",
+          title: "Label",
+          type: "string",
+        }),
+        defineField({
           name: "antetitulo",
           title: "Antetítulo",
           type: "string",
