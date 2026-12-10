@@ -1,0 +1,232 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+$layout: 1920px;
+
+.section {
+  width: 100%;
+  background: v.$cream;
+  color: v.$ink;
+}
+
+.inner {
+  width: 100%;
+  @include m.padding-inline-304();
+  @include m.padding-block-120();
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(40px);
+    margin-bottom: m.px-to-vw(56px);
+  }
+
+  @media (max-width: v.$laptop) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+}
+
+.heading {
+  min-width: 0;
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: v.$brand-strong;
+  font-family: v.$font-family-medium;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid v.$brand-strong;
+  padding-bottom: 2px;
+
+  @media (min-width: $layout) {
+    margin-bottom: m.px-to-vw(14px);
+    font-size: m.px-to-vw(14px);
+  }
+}
+
+.title {
+  margin: 0;
+  @include m.TextSize60($color: v.$ink);
+}
+
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  color: v.$ink-2;
+  font-family: v.$font-family-regular;
+  font-size: 18px;
+  line-height: 1.5;
+
+  @media (min-width: v.$main_breakpoint) {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: $layout) {
+    max-width: m.px-to-vw(420px);
+    font-size: m.px-to-vw(20px);
+    line-height: 1.5;
+  }
+
+  @media (max-width: v.$laptop) {
+    max-width: 52ch;
+  }
+
+  @media (max-width: v.$tablet) {
+    font-size: 16px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(28px);
+  }
+
+  @media (max-width: v.$laptop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: v.$tablet) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  background: v.$white;
+  box-shadow: 0 10px 30px rgba(21, 19, 18, 0.04);
+
+  @media (min-width: $layout) {
+    padding: m.px-to-vw(32px) m.px-to-vw(28px) m.px-to-vw(28px);
+    border-radius: m.px-to-vw(28px);
+  }
+
+  @media (max-width: v.$tablet) {
+    padding: 24px 20px 20px;
+    border-radius: 20px;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: v.$brand-strong;
+  color: v.$white;
+
+  @media (min-width: $layout) {
+    width: m.px-to-vw(52px);
+    height: m.px-to-vw(52px);
+    margin-bottom: m.px-to-vw(22px);
+    border-radius: m.px-to-vw(16px);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+
+    @media (min-width: $layout) {
+      width: m.px-to-vw(26px);
+      height: m.px-to-vw(26px);
+    }
+  }
+}
+
+.cardTitle {
+  margin: 0;
+  color: v.$ink;
+  font-family: v.$font-family-bold;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  @media (min-width: $layout) {
+    font-size: m.px-to-vw(24px);
+  }
+
+  @media (max-width: v.$tablet) {
+    font-size: 20px;
+  }
+}
+
+.cardText {
+  margin: 12px 0 0;
+  color: v.$ink-2;
+  font-family: v.$font-family-regular;
+  font-size: 16px;
+  line-height: 1.5;
+  flex: 1 1 auto;
+
+  @media (min-width: $layout) {
+    margin-top: m.px-to-vw(14px);
+    font-size: m.px-to-vw(17px);
+  }
+
+  @media (max-width: v.$tablet) {
+    font-size: 15px;
+  }
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  color: v.$brand-strong;
+  font-family: v.$font-family-medium;
+  font-size: 15px;
+  line-height: 1.2;
+
+  @media (min-width: $layout) {
+    margin-top: m.px-to-vw(24px);
+    font-size: m.px-to-vw(16px);
+  }
+
+  &::after {
+    content: "→";
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: v.$ink;
+  }
+
+  &:visited {
+    color: v.$brand-strong;
+  }
+
+  &:visited:hover,
+  &:visited:focus-visible {
+    color: v.$ink;
+  }
+}

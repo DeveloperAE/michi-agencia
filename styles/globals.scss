@@ -1,16 +1,23 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 * {
-    font-family: 'Inter';
+    font-family: v.$font-family-regular;
 }
 
 html{
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body{
     margin: 0;
+    overflow-x: clip;
     background: v.$cream;
     color: v.$ink;
     font-size: 16px;

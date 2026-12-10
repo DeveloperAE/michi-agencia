@@ -55,7 +55,14 @@ export const page = defineType({
       name: "blocks",
       title: "Bloques",
       type: "array",
-      of: [{ type: "heroBlock" }],
+      of: [
+        { type: "heroBlock" },
+        { type: "serviciosBlock" },
+        { type: "casosExitoBlock" },
+        { type: "procesoBlock" },
+        { type: "faqBlock" },
+        { type: "cotizacionBlock" },
+      ],
     }),
   ],
   preview: {

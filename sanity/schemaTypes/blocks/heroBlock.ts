@@ -10,7 +10,6 @@ export const heroBlock = defineType({
       title: "Label",
       type: "string",
     }),
-
     defineField({
       name: "variant",
       title: "Variante",
@@ -45,7 +44,58 @@ export const heroBlock = defineType({
       ],
       validation: (rule) => rule.required().max(1),
     }),
-  
+    defineField({
+      name: "bajada",
+      title: "Bajada",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "block",
+          styles: [{ title: "Normal", value: "normal" }],
+          lists: [],
+          marks: {
+            decorators: [
+              { title: "Negrita", value: "strong" },
+              { title: "Cursiva", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Enlace",
+                fields: [
+                  defineField({
+                    name: "href",
+                    title: "URL",
+                    type: "url",
+                    validation: (rule) =>
+                      rule.uri({ allowRelative: true, scheme: ["http", "https", "mailto", "tel"] }),
+                  }),
+                ],
+              },
+            ],
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: "boton",
+      title: "Botón principal",
+      type: "enlace",
+    }),
+    defineField({
+      name: "botonSecundario",
+      title: "Botón secundario",
+      type: "enlace",
+    }),
+    defineField({
+      name: "beneficios",
+      title: "Beneficios",
+      description: "Textos cortos debajo de los botones, con check.",
+      type: "array",
+      of: [{ type: "string" }],
+      validation: (rule) => rule.max(4),
+    }),
     defineField({
       name: "imagen",
       title: "Imagen",
@@ -58,9 +108,46 @@ export const heroBlock = defineType({
       type: "string",
     }),
     defineField({
-      name: "boton",
-      title: "Botón",
-      type: "enlace",
+      name: "tarjetas",
+      title: "Tarjetas flotantes",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "tarjeta",
+          fields: [
+            defineField({
+              name: "titulo",
+              title: "Título",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "texto",
+              title: "Texto",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "icono",
+              title: "Icono",
+              type: "string",
+              initialValue: "capas",
+              options: {
+                list: [
+                  { title: "Capas", value: "capas" },
+                  { title: "Rayo", value: "rayo" },
+                ],
+                layout: "radio",
+              },
+            }),
+          ],
+          preview: {
+            select: { title: "titulo", subtitle: "texto" },
+          },
+        }),
+      ],
+      validation: (rule) => rule.max(2),
     }),
   ],
   preview: {

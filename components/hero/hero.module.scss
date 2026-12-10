@@ -1,30 +1,367 @@
 @use "../../styles/variables" as v;
 @use "../../styles/mixins" as m;
 
+$layout: 1920px;
 
 .hero {
-
+  width: 100%;
+  overflow-x: clip;
+  background: v.$cream;
+  color: v.$ink;
 }
 
 .inner {
-  @include m.padding-inline-304();
+  width: 100%;
+  min-width: 0;
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
 
-  height: 100vh;
+  @include m.padding-block-120($top: true, $bottom: true, $left: false, $right: false);
+  @include m.padding-inline-304($left: true, $right: true, $top: false, $bottom: false);
+
+  @media (min-width: v.$main_breakpoint) {
+    gap: m.px-to-vw(72px);
+  }
+
+  @media (max-width: v.$laptop) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  @media (max-width: v.$tablet) {
+    gap: 20px;
+  }
+
+  @media (max-width: v.$phone) {
+    gap: 10px;
+  }
+}
+
+.copy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+
+  @media (min-width: v.$main_breakpoint) {
+    max-width: m.px-to-vw(640px);
+  }
+
+  @media (max-width: v.$main_breakpoint) {
+    max-width: 540px;
+  }
+
+  @media (max-width: v.$laptop) {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+}
+
+.kicker {
+  margin: 0 0 16px;
+  color: v.$brand-strong;
+  font-family: v.$font-family-medium;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  @media (min-width: $layout) {
+    margin-bottom: m.px-to-vw(18px);
+    font-size: m.px-to-vw(14px);
+  }
+}
+
+.title {
+  @include m.TextSize60($color: v.$ink);
 }
 
 .accent {
-  color: v.$brand-strong;
+  @include m.TextSize60($color: v.$brand-strong);
 }
 
 .text {
-  p + p {
-    margin-top: 0.75rem;
+  @include m.TextSize22($color: v.$ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(14px);
+    margin-top: m.px-to-vw(32px);
   }
 
-  a {
-    text-decoration: underline;
+  @media (max-width: v.$tablet) {
+    margin-top: 24px;
   }
 }
 
+.button,
+.buttonSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: v.$font-family-medium;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
 
+  @media (min-width: $layout) {
+    min-height: m.px-to-vw(52px);
+    padding: 0 m.px-to-vw(24px);
+    font-size: m.px-to-vw(16px);
+  }
+
+  @media (max-width: v.$phone) {
+    width: 100%;
+  }
+}
+
+.button {
+  background: v.$brand-strong;
+  color: v.$white;
+  gap: 8px;
+
+  &::after {
+    content: "→";
+    font-size: 1.05em;
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: v.$white;
+    filter: brightness(1.06);
+  }
+
+  &:visited {
+    color: v.$white;
+  }
+}
+
+.buttonSecondary {
+  border: 1.5px solid v.$ink;
+  background: transparent;
+  color: v.$ink;
+
+  &:hover,
+  &:focus-visible {
+    background: v.$ink;
+    color: v.$white;
+  }
+
+  &:visited {
+    color: v.$ink;
+  }
+
+  &:visited:hover,
+  &:visited:focus-visible {
+    color: v.$white;
+  }
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(14px) m.px-to-vw(32px);
+    margin-top: m.px-to-vw(26px);
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: v.$ink;
+    font-family: v.$font-family-regular;
+    font-size: 15px;
+    line-height: 1.3;
+
+    @media (min-width: $layout) {
+      gap: m.px-to-vw(8px);
+      font-size: m.px-to-vw(15px);
+    }
+  }
+}
+
+.checkIcon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: v.$brand-strong;
+}
+
+.media {
+  position: relative;
+  flex: 0 1 500px;
+  width: min(100%, 500px);
+  min-width: 0;
+  max-width: 100%;
+
+  @media (min-width: v.$main_breakpoint) {
+    flex-basis: m.px-to-vw(600px);
+    width: min(100%, m.px-to-vw(600px));
+  }
+
+  @media (max-width: v.$laptop) {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
+.figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: v.$white;
+  box-shadow: 0 24px 60px rgba(21, 19, 18, 0.1);
+
+  @media (min-width: $layout) {
+    border-radius: m.px-to-vw(32px);
+  }
+
+  @media (max-width: v.$tablet) {
+    border-radius: 20px;
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(100%, 260px);
+  padding: 12px 14px;
+  border: 1px solid rgba(220, 211, 202, 0.85);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 36px rgba(21, 19, 18, 0.12);
+  backdrop-filter: blur(8px);
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(12px);
+    max-width: m.px-to-vw(280px);
+    padding: m.px-to-vw(14px) m.px-to-vw(16px);
+    border-radius: m.px-to-vw(18px);
+  }
+
+  @media (max-width: v.$phone) {
+    max-width: min(100%, 220px);
+    padding: 10px 12px;
+    gap: 10px;
+  }
+}
+
+.cardTop {
+  top: 18px;
+  right: 12px;
+
+  @media (min-width: $layout) {
+    top: m.px-to-vw(24px);
+    right: m.px-to-vw(-18px);
+  }
+
+  @media (max-width: v.$phone) {
+    top: 12px;
+    right: 0;
+  }
+}
+
+.cardBottom {
+  left: 12px;
+  bottom: 28px;
+
+  @media (min-width: $layout) {
+    left: m.px-to-vw(-18px);
+    bottom: m.px-to-vw(36px);
+  }
+
+  @media (max-width: v.$phone) {
+    left: 0;
+    bottom: 12px;
+  }
+}
+
+.cardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(214, 0, 79, 0.1);
+  color: v.$brand-strong;
+
+  @media (min-width: $layout) {
+    width: m.px-to-vw(44px);
+    height: m.px-to-vw(44px);
+    border-radius: m.px-to-vw(12px);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+
+    @media (min-width: $layout) {
+      width: m.px-to-vw(22px);
+      height: m.px-to-vw(22px);
+    }
+  }
+}
+
+.cardCopy {
+  min-width: 0;
+}
+
+.cardTitle,
+.cardText {
+  margin: 0;
+  font-family: v.$font-family-regular;
+  line-height: 1.25;
+}
+
+.cardTitle {
+  color: v.$ink;
+  font-family: v.$font-family-bold;
+  font-size: 15px;
+
+  @media (min-width: $layout) {
+    font-size: m.px-to-vw(16px);
+  }
+}
+
+.cardText {
+  margin-top: 2px;
+  color: v.$muted;
+  font-size: 13px;
+
+  @media (min-width: $layout) {
+    font-size: m.px-to-vw(14px);
+  }
+}

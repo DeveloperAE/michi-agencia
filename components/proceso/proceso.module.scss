@@ -1,0 +1,355 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+$layout: 1920px;
+
+.section {
+  width: 100%;
+  background: v.$cream;
+  color: v.$ink;
+}
+
+.inner {
+  width: 100%;
+  @include m.padding-inline-304();
+  @include m.padding-block-120();
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 40px;
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(40px);
+    margin-bottom: m.px-to-vw(48px);
+  }
+
+  @media (max-width: v.$laptop) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+}
+
+.heading {
+  min-width: 0;
+  max-width: 18ch;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: v.$brand-strong;
+  font-family: v.$font-family-medium;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.kickerMark {
+  font-family: v.$font-family-bold;
+  letter-spacing: 0;
+}
+
+.title {
+  margin: 0;
+  @include m.TextSize60($color: v.$ink);
+}
+
+.lead {
+  margin: 0;
+  max-width: 28ch;
+  color: v.$ink-2;
+  font-family: v.$font-family-regular;
+  font-size: 18px;
+  line-height: 1.5;
+
+  @media (min-width: $layout) {
+    max-width: m.px-to-vw(340px);
+    font-size: m.px-to-vw(20px);
+  }
+
+  @media (max-width: v.$tablet) {
+    max-width: 42ch;
+    font-size: 16px;
+  }
+}
+
+.timeline {
+  display: flex;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: 0 12px;
+
+  @media (min-width: $layout) {
+    margin-bottom: m.px-to-vw(32px);
+    padding: 0 m.px-to-vw(16px);
+  }
+
+  @media (max-width: v.$laptop) {
+    display: none;
+  }
+}
+
+.timelineGroup {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+
+  &:last-child {
+    flex: 0 0 auto;
+  }
+}
+
+.connector {
+  display: block;
+  flex: 1 1 auto;
+  height: 2px;
+  margin: 0 12px;
+  background: v.$ink;
+}
+
+.connector_done {
+  background: v.$ink;
+}
+
+.connector_next {
+  background: transparent;
+  border-top: 2px dashed v.$brand-strong;
+  height: 0;
+}
+
+.connector_todo {
+  background: rgba(21, 19, 18, 0.22);
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid v.$ink;
+  border-radius: 999px;
+  background: v.$ink;
+  color: v.$white;
+  cursor: pointer;
+
+  @media (min-width: $layout) {
+    width: m.px-to-vw(52px);
+    height: m.px-to-vw(52px);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$brand-strong;
+    outline-offset: 3px;
+  }
+}
+
+.node_done {
+  background: v.$ink;
+  border-color: v.$ink;
+  color: v.$white;
+}
+
+.node_active {
+  background: v.$brand-strong;
+  border-color: v.$brand-strong;
+  color: v.$white;
+}
+
+.node_todo {
+  background: v.$white;
+  border-color: v.$ink;
+  color: v.$ink;
+}
+
+.timelineLabel {
+  margin-left: 12px;
+  white-space: nowrap;
+  color: v.$ink-2;
+  font-family: v.$font-family-regular;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+
+  @media (min-width: $layout) {
+    gap: m.px-to-vw(24px);
+  }
+
+  @media (max-width: v.$laptop) {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(260px, 78%);
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  border-radius: 24px;
+  background: v.$white;
+  box-shadow: 0 10px 30px rgba(21, 19, 18, 0.04);
+  scroll-snap-align: start;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  @media (min-width: $layout) {
+    border-radius: m.px-to-vw(28px);
+  }
+}
+
+.cardActive {
+  border-color: v.$brand-strong;
+  box-shadow: 0 14px 36px rgba(214, 0, 79, 0.12);
+}
+
+.cardHit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 18px 16px 8px;
+  background: #faf7f3;
+}
+
+.art,
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 8px 20px 22px;
+  pointer-events: none;
+
+  @media (min-width: $layout) {
+    padding: m.px-to-vw(10px) m.px-to-vw(22px) m.px-to-vw(24px);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.step {
+  margin: 0;
+  color: v.$brand-strong;
+  font-family: v.$font-family-medium;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: v.$font-family-medium;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badgeStrong {
+  background: rgba(214, 0, 79, 0.1);
+  color: v.$brand-strong;
+}
+
+.badgeMuted {
+  background: #efeae4;
+  color: v.$ink-2;
+}
+
+.cardTitle {
+  margin: 0;
+  color: v.$ink;
+  font-family: v.$font-family-bold;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  @media (min-width: $layout) {
+    font-size: m.px-to-vw(24px);
+  }
+}
+
+.cardText {
+  margin: 10px 0 0;
+  color: v.$ink-2;
+  font-family: v.$font-family-regular;
+  font-size: 15px;
+  line-height: 1.5;
+  flex: 1 1 auto;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #f1ebe4;
+    color: v.$ink;
+    font-family: v.$font-family-regular;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}

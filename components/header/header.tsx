@@ -1,29 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
-
-import { hasEnlace, SiteLink } from "@/components/site-link";
+import { HeaderBar } from "@/components/header/header-bar";
+import { defaultServicioItems } from "@/components/servicios/default-items";
+import { hasEnlace } from "@/components/site-link";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { ajustesQuery } from "@/sanity/lib/queries";
-import type { Ajustes } from "@/sanity/lib/types";
-
-import styles from "./header.module.scss";
+import type { Ajustes, RedSocial } from "@/sanity/lib/types";
 
 const telefonoVisible = "+51 930 619 909";
-
-function PhoneIcon() {
-  return (
-    <svg className={styles.phoneIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M7.1 3.6h2c.5 0 .9.3 1 .8l.6 2.3a1 1 0 0 1-.3 1l-1.3 1a12.2 12.2 0 0 0 5.9 5.9l1-1.3a1 1 0 0 1 1-.3l2.3.6c.5.1.8.5.8 1v2a1.2 1.2 0 0 1-1.1 1.2A16.4 16.4 0 0 1 5.9 4.7a1.2 1.2 0 0 1 1.2-1.1Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export async function Header() {
   let ajustes: Ajustes = null;
@@ -54,51 +37,49 @@ export async function Header() {
   } else {
     menu = menu.filter((item) => !esCotizar(item));
   }
+
   const telefono =
     ajustes?.telefono == null ? telefonoVisible : ajustes.telefono.trim();
   const telefonoHref = telefono.replace(/[^\d+]/g, "");
+  const email = ajustes?.email?.trim() || "hola@michi.pe";
+  const whatsappFromRedes = ajustes?.redes?.find(
+    (item) => item.red === "whatsapp" && item.url,
+  )?.url;
+  const whatsappUrl =
+    whatsappFromRedes ||
+    (telefonoHref
+      ? `https://wa.me/${telefonoHref.replace(/\D/g, "")}`
+      : "https://wa.me/51930619909");
+  const redes =
+    ajustes?.redes?.filter(
+      (item): item is RedSocial & { etiqueta: string; url: string } =>
+        Boolean(item.etiqueta && item.url),
+    ) ?? [];
+  const servicios = defaultServicioItems
+    .map((item) => {
+      const url = item.enlace?.url?.trim();
+      const titulo = item.titulo?.trim();
+      if (!url || !titulo) return null;
+      return {
+        titulo,
+        url,
+        icono: item.icono,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
-    <header className={styles.header}>
-      <div className={styles.inner}>
-        <Link className={styles.brand} href="/">
-          {logo ? (
-            <Image
-              className={styles.logo}
-              src={logo}
-              alt={nombre}
-              width={328}
-              height={68}
-            />
-          ) : (
-            nombre
-          )}
-        </Link>
-        <nav className={styles.nav} aria-label="Principal">
-          {menu.length > 0 ? (
-            <ul className={styles.menu}>
-              {menu.map((item) => (
-                <li key={`${item.etiqueta}-${item.url}`}>
-                  <SiteLink className={styles.link} enlace={item} />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {telefono || boton ? (
-            <div className={styles.actions}>
-              {telefono && telefonoHref ? (
-                <a className={styles.phone} href={`tel:${telefonoHref}`}>
-                  <PhoneIcon />
-                  <span>{telefono}</span>
-                </a>
-              ) : null}
-              {boton ? (
-                <SiteLink className={styles.button} enlace={boton} />
-              ) : null}
-            </div>
-          ) : null}
-        </nav>
-      </div>
-    </header>
+    <HeaderBar
+      nombre={nombre}
+      logo={logo}
+      menu={menu}
+      boton={boton}
+      telefono={telefono}
+      telefonoHref={telefonoHref}
+      email={email}
+      whatsappUrl={whatsappUrl}
+      redes={redes}
+      servicios={servicios}
+    />
   );
 }
