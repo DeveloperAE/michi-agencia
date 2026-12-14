@@ -20,7 +20,7 @@ const defaultLegales: Enlace[] = [
   { etiqueta: "Libro de reclamaciones", url: "/libro-de-reclamaciones" },
 ];
 
-const defaultRedes: RedSocial[] = [
+const defaultRedes: Array<RedSocial & { etiqueta: string; url: string }> = [
   {
     red: "instagram",
     etiqueta: "Instagram",

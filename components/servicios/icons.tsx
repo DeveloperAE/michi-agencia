@@ -176,7 +176,7 @@ export function isServicioIconName(
 export function ServicioIcon({
   name,
   ...props
-}: IconProps & { name?: string | null }) {
+}: Omit<IconProps, "name"> & { name?: string | null }) {
   const key =
     name && isServicioIconName(name) ? name : DEFAULT_ICON;
   const Icon = servicioIcons[key];

@@ -1,3 +1,5 @@
+@use "sass:map";
+
 @font-face {    
     font-family: "JetBrainsMono-Bold";
     src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
@@ -47,10 +49,10 @@ $breakpoints: (
     main_breakpoint: 1360px,
 );
 // Para usar sin map, si lo prefieres también
-$phone: map-get($breakpoints, phone);
-$tablet: map-get($breakpoints, tablet);
-$laptop: map-get($breakpoints, laptop);
-$main_breakpoint: map-get($breakpoints, main_breakpoint);
+$phone: map.get($breakpoints, phone);
+$tablet: map.get($breakpoints, tablet);
+$laptop: map.get($breakpoints, laptop);
+$main_breakpoint: map.get($breakpoints, main_breakpoint);
 // Un px por debajo de $laptop para evitar solapamiento min/max-width en 1200px.
 $below_laptop: $laptop - 1px;
 

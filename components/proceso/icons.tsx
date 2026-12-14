@@ -110,7 +110,7 @@ export function isProcesoIconName(value: string): value is ProcesoIconName {
 export function ProcesoIcon({
   name,
   ...props
-}: IconProps & { name?: string | null }) {
+}: Omit<IconProps, "name"> & { name?: string | null }) {
   const key = name && isProcesoIconName(name) ? name : DEFAULT_ICON;
   const Icon = procesoIcons[key];
   return <Icon {...props} />;
